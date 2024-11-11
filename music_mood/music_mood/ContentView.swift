@@ -7,18 +7,26 @@
 
 import SwiftUI
 
+var apiKey: String? {
+    Bundle.main.object(forInfoDictionaryKey: "API_KEY") as? String
+}
+
+var baseURL: String? {
+    Bundle.main.object(forInfoDictionaryKey: "API_BASE_URL") as? String }
+
+
+}
 struct ContentView: View {
     var body: some View {
         VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+            Text(apiKey ?? "No API Key")
+            Text(baseURL ?? "No Base URL")
         }
-        .padding()
+        padding ()
     }
 }
 
+
 #Preview {
     ContentView()
-}
+｝
