@@ -5,12 +5,6 @@
       location = "group:music_tracker/music_tracker.xcodeproj">
    </FileRef>
    <FileRef
-      location = "group:Main.swift">
-   </FileRef>
-   <FileRef
-      location = "group:ContentView.swift">
-   </FileRef>
-   <FileRef
       location = "group:Secrets.xcconfig">
    </FileRef>
    <FileRef
