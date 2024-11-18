@@ -18,7 +18,42 @@ struct AccessTokenResponse: Codable {
     }
 }
 
-struct AudioFeaturesResponse: Codable {
+struct Track: Codable {
+    let id: String
+    let name: String
+    let artists: [Artist]
+    let album: Album
+    let durationMs: Int
+    let popularity: Int
+    
+    enum CodingKeys: String, CodingKey {
+        case id
+        case name
+        case artists
+        case album
+        case durationMs = "duration_ms"
+        case popularity
+    }
+}
+
+struct Artist: Codable {
+    let id: String
+    let name: String
+}
+
+struct Album: Codable {
+    let id: String
+    let name: String
+    let images: [Image]
+}
+
+struct Image: Codable {
+    let url: String
+    let height: Int
+    let width: Int
+}
+
+struct AudioFeatures: Codable {
     let acousticness: Double
     let danceability: Double
     let energy: Double

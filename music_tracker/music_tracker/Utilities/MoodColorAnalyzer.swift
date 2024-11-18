@@ -12,7 +12,7 @@ class MoodColorAnalyzer {
         let mood: String
     }
     
-    func analyzeMood(from features: AudioFeaturesResponse) -> MoodColor {
+    func analyzeMood(from features: AudioFeatures) -> MoodColor {
         let valence = features.valence
         let energy = features.energy
         

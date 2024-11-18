@@ -8,7 +8,7 @@ import UIKit
 
 class MusicMoodRingViewController: UIViewController {
     private let moodColorAnalyzer = MoodColorAnalyzer()
-    private var audioFeatures: AudioFeaturesResponse?
+    private var audioFeatures: AudioFeatures?
 
     private let trackIDTextField: UITextField = {
         let textField = UITextField()

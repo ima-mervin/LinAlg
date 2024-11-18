@@ -6,7 +6,14 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		892087322CEAAA3B006D8096 /* Config.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 892087312CEAAA3B006D8096 /* Config.xcconfig */; };
+		892087372CEAAAE1006D8096 /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = 892087362CEAAAE1006D8096 /* .gitignore */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
+		892087312CEAAA3B006D8096 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Config.xcconfig; path = ../Config.xcconfig; sourceTree = SOURCE_ROOT; };
+		892087362CEAAAE1006D8096 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
 		89D6F4D02CE2E2F5009357DF /* music_tracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = music_tracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -29,9 +36,19 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		892087332CEAAAB2006D8096 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				892087362CEAAAE1006D8096 /* .gitignore */,
+				892087312CEAAA3B006D8096 /* Config.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
 		89D6F4C72CE2E2F5009357DF = {
 			isa = PBXGroup;
 			children = (
+				892087332CEAAAB2006D8096 /* Config */,
 				89D6F4D22CE2E2F5009357DF /* music_tracker */,
 				89D6F4D12CE2E2F5009357DF /* Products */,
 			);
@@ -111,6 +128,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				892087322CEAAA3B006D8096 /* Config.xcconfig in Resources */,
+				892087372CEAAAE1006D8096 /* .gitignore in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
