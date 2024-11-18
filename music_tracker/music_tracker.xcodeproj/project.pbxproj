@@ -48,8 +48,8 @@
 		89D6F4C72CE2E2F5009357DF = {
 			isa = PBXGroup;
 			children = (
-				892087332CEAAAB2006D8096 /* Config */,
 				89D6F4D22CE2E2F5009357DF /* music_tracker */,
+				892087332CEAAAB2006D8096 /* Config */,
 				89D6F4D12CE2E2F5009357DF /* Products */,
 			);
 			sourceTree = "<group>";

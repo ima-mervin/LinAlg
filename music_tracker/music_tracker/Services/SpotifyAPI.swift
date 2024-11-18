@@ -25,8 +25,11 @@ class SpotifyAPI {
         return expirationDate > Date().addingTimeInterval(300)
     }
     
-    private func getClientCredentialsToken() async throws -> String {
-        let authString = "\(clientId):\(clientSecret)".data(using: .utf8)!.base64EncodedString()
+    func getClientCredentialsToken() async throws {
+        let tempClientId = "4e9788a782124dd292665f764de286aa"
+        let tempClientSecret = "27d74ad666284d6c97ac9846bd529436"
+
+        let authString = "\(tempClientId):\(tempClientSecret)".data(using: .utf8)!.base64EncodedString()
         let endpoint = "\(SpotifyConfig.authBaseURL)/token"
         
         guard let url = URL(string: endpoint) else {
@@ -34,44 +37,39 @@ class SpotifyAPI {
         }
         
         var request = URLRequest(url: url)
-        request.httpMethod = "POST"
-        request.setValue("Basic \(authString)", forHTTPHeaderField: "Authorization")
         request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+        request.setValue("Basic \(authString)", forHTTPHeaderField: "Authorization")
         request.httpBody = "grant_type=client_credentials".data(using: .utf8)
-        
-        let (data, response) = try await URLSession.shared.data(for: request)
-        
-        guard let httpResponse = response as? HTTPURLResponse,
-              (200...299).contains(httpResponse.statusCode) else {
-            throw URLError(.badServerResponse)
-        }
-        
-        struct TokenResponse: Codable {
-            let accessToken: String
-            let expiresIn: Int
-            
-            enum CodingKeys: String, CodingKey {
-                case accessToken = "access_token"
-                case expiresIn = "expires_in"
+        request.httpMethod = "POST"
+
+        URLSession.shared.dataTask(with: request) { data, response, error in
+            guard let data else { return }
+            do {
+                let decodedResponse = try JSONDecoder().decode(AccessTokenResponse.self, from: data)
+                self.accessToken = decodedResponse.accessToken
+            } catch {
+                print("Error: \(error.localizedDescription)")
             }
         }
+        .resume()
+
+//        let tokenResponse = try JSONDecoder().decode(TokenResponse.self, from: data)
+//        self.accessToken = tokenResponse.accessToken
+//        self.tokenExpirationDate = Date().addingTimeInterval(TimeInterval(tokenResponse.expiresIn))
         
-        let tokenResponse = try JSONDecoder().decode(TokenResponse.self, from: data)
-        self.accessToken = tokenResponse.accessToken
-        self.tokenExpirationDate = Date().addingTimeInterval(TimeInterval(tokenResponse.expiresIn))
-        
-        return tokenResponse.accessToken
+//        return tokenResponse.accessToken
     }
     
-    private func getValidToken() async throws -> String {
-        if isTokenValid(), let token = accessToken {
-            return token
-        }
-        return try await getClientCredentialsToken()
-    }
+//    private func getValidToken() async throws -> String {
+//        if isTokenValid(), let token = accessToken {
+//            return token
+//        }
+//        return try await getClientCredentialsToken()
+//    }
     
-    func getTrack(id: String) async throws -> Track {
-        let token = try await getValidToken()
+    func getTrack(id: String) async throws -> Track? {
+        guard let accessToken else { return nil }
+//        let token = try await getValidToken()
         let endpoint = "\(baseURL)/tracks/\(id)"
         
         guard let url = URL(string: endpoint) else {
@@ -79,20 +77,49 @@ class SpotifyAPI {
         }
         
         var request = URLRequest(url: url)
-        request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
-        
-        let (data, response) = try await URLSession.shared.data(for: request)
-        
-        guard let httpResponse = response as? HTTPURLResponse,
-              (200...299).contains(httpResponse.statusCode) else {
-            throw URLError(.badServerResponse)
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+
+//        var track: Track?
+//        URLSession.shared.dataTask(with: request) { data, response, error in
+//            guard let data else { return }
+//            do {
+//                track = try JSONDecoder().decode(Track.self, from: data)
+//            } catch {
+//                print("Error: \(error.localizedDescription)")
+//            }
+//        }
+//        .resume()
+
+
+        // Use `URLSession.data(for:)` for async/await
+        do {
+            let (data, response) = try await URLSession.shared.data(for: request)
+
+            // Ensure the response is valid and within the expected HTTP status codes
+            if let httpResponse = response as? HTTPURLResponse, !(200...299).contains(httpResponse.statusCode) {
+                throw URLError(.badServerResponse)
+            }
+
+            // Decode the JSON response
+            let track = try JSONDecoder().decode(Track.self, from: data)
+            return track
+        } catch {
+            print("Error: \(error.localizedDescription)")
+            throw error
         }
+
+//        let (data, response) = try await URLSession.shared.data(for: request)
         
-        return try JSONDecoder().decode(Track.self, from: data)
+//        guard let httpResponse = response as? HTTPURLResponse,
+//              (200...299).contains(httpResponse.statusCode) else {
+//            throw URLError(.badServerResponse)
+//        }
+        
+//        return try JSONDecoder().decode(Track.self, from: data)
     }
     
-    func getAudioFeatures(trackId: String) async throws -> AudioFeatures {
-        let token = try await getValidToken()
+    func getAudioFeatures(for trackId: String) async throws -> AudioFeatures? {
+        guard let token = accessToken else { return nil }
         let endpoint = "\(baseURL)/audio-features/\(trackId)"
         
         guard let url = URL(string: endpoint) else {
