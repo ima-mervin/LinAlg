@@ -4,7 +4,8 @@
 //
 //  Created by Ima Mervin on 11/18/24.
 //
-
+//THIS PAGE IS NOT NECESSARY
+//dont want to risk breaking anything tho :)
 import SwiftUI
 
 struct MoodDisplayView: View {

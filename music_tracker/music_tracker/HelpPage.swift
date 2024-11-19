@@ -4,6 +4,8 @@
 //
 //  Created by Ima Mervin on 11/19/24.
 //
+
+//increase size for the page?
 import SwiftUI
 
 struct HelpView: View {
@@ -12,7 +14,7 @@ struct HelpView: View {
             LinearGradient(gradient: Gradient(colors: [.purple, .black]), startPoint: .top, endPoint: .bottom)
                 .edgesIgnoringSafeArea(.all)
 
-            // Content
+            //help page for user
             ScrollView {
                 VStack(spacing: 20) {
                     Text("Help Center")
