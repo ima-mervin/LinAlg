@@ -37,10 +37,10 @@ struct HelpView: View {
 
 4. Choose "Copy Song Link"
 
-5. The link will look like: https://open.spotify.com/track/6rqhFgbbKwnb9MLmUQDhG6
+5. The link will look like: https://open.spotify.com/track/7uoFMmxln0GPXQ0AcCBXRq?si=1252d0916b604995
 
-6. Copy the last part of the URL after "/track/": 
-   Example: 6rqhFgbbKwnb9MLmUQDhG6
+6. Copy the last part of the URL after "/track/" and before the "?si: 
+   Example: 7uoFMmxln0GPXQ0AcCBXRq
 
 7. Paste this ID into the Track ID field in the app
 """)

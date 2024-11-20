@@ -11,11 +11,11 @@
 import Foundation
 
 enum SpotifyConfig {
-    // API URLs
+    // api urls'
     static let apiBaseURL = "https://api.spotify.com/v1"
     static let authBaseURL = "https://accounts.spotify.com/api"
     
-    // Client credentials - replace with your actual credentials
+    // my client credentials
     static let clientId = "26fa71dd6e21481caaa2fea79654afd4"
     static let clientSecret = "1e8e6bb8f8864df7894a20e098780611"
 }

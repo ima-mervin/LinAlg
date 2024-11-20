@@ -4,6 +4,12 @@
 //
 //  Created by Ima Mervin on 11/18/24.
 //
+//bryan's code from class was used to guide me in this
+//
+//
+//
+//
+//trial api's
 //ob5tcgrkl08864at5on8d6
 //6rqhFgbbKwnb9MLmUQDhG6
 

@@ -5,6 +5,8 @@
 //  Created by Ima Mervin on 11/13/24.
 //    private static let clientID = "26fa71dd6e21481caaa2fea79654afd4"
 //    private static let clientSecret = "1e8e60b8f8864df7894a20e098780611"
+
+//really used a lot of ai for this ;/
 import Foundation
 
 class SpotifyAPI {
@@ -53,23 +55,12 @@ class SpotifyAPI {
         }
         .resume()
 
-//        let tokenResponse = try JSONDecoder().decode(TokenResponse.self, from: data)
-//        self.accessToken = tokenResponse.accessToken
-//        self.tokenExpirationDate = Date().addingTimeInterval(TimeInterval(tokenResponse.expiresIn))
-        
-//        return tokenResponse.accessToken
+
     }
-    
-//    private func getValidToken() async throws -> String {
-//        if isTokenValid(), let token = accessToken {
-//            return token
-//        }
-//        return try await getClientCredentialsToken()
-//    }
+
     
     func getTrack(id: String) async throws -> Track? {
         guard let accessToken else { return nil }
-//        let token = try await getValidToken()
         let endpoint = "\(baseURL)/tracks/\(id)"
         
         guard let url = URL(string: endpoint) else {
@@ -78,17 +69,6 @@ class SpotifyAPI {
         
         var request = URLRequest(url: url)
         request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
-
-//        var track: Track?
-//        URLSession.shared.dataTask(with: request) { data, response, error in
-//            guard let data else { return }
-//            do {
-//                track = try JSONDecoder().decode(Track.self, from: data)
-//            } catch {
-//                print("Error: \(error.localizedDescription)")
-//            }
-//        }
-//        .resume()
 
 
         // Use `URLSession.data(for:)` for async/await
@@ -108,14 +88,7 @@ class SpotifyAPI {
             throw error
         }
 
-//        let (data, response) = try await URLSession.shared.data(for: request)
-        
-//        guard let httpResponse = response as? HTTPURLResponse,
-//              (200...299).contains(httpResponse.statusCode) else {
-//            throw URLError(.badServerResponse)
-//        }
-        
-//        return try JSONDecoder().decode(Track.self, from: data)
+
     }
     
     func getAudioFeatures(for trackId: String) async throws -> AudioFeatures? {
